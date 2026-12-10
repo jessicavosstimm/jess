@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { FaqAccordion } from "../componentes/blocos/FaqAccordion";
 import { PorteChips } from "../componentes/blocos/PorteChips";
 import { WHATSAPP, linkWhatsapp } from "../contato";
@@ -27,6 +28,10 @@ export function Publica() {
   const [porte, setPorte] = useState<Porte | null>(null);
   const mensagem = mensagemWhatsapp(porte);
   const link = linkWhatsapp(WHATSAPP, mensagem);
+
+  useEffect(() => {
+    document.title = "Hospedagem de cães";
+  }, []);
 
   return (
     <div className="pagina">
@@ -68,6 +73,11 @@ export function Publica() {
           )}
         </section>
       </main>
+
+      <footer className="rodape">
+        <Link to="/casa">Área da casa</Link>
+        <span> para quem cuida da hospedagem. Não é cadastro de tutor.</span>
+      </footer>
     </div>
   );
 }

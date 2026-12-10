@@ -9,9 +9,11 @@ const OPCOES: Porte[] = ["pequeno", "medio", "grande"];
 export function PorteChips({
   value,
   onChange,
+  rotulo = "Porte do cão",
 }: {
   value: Porte | null;
   onChange: (porte: Porte) => void;
+  rotulo?: string;
 }) {
   const andar = (passo: number) => {
     const atual = value ? OPCOES.indexOf(value) : -1;
@@ -23,7 +25,7 @@ export function PorteChips({
     <div
       className="fch"
       role="radiogroup"
-      aria-label="Porte do cão"
+      aria-label={rotulo}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight" || e.key === "ArrowDown") {
           e.preventDefault();
