@@ -1,0 +1,93 @@
+/* FAQ do Bencho, em largura de leitura. A resposta abre em 0fr → 1fr
+   e as palavras entram uma depois da outra. */
+.fqa {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  font-family: var(--font-ui);
+  color: var(--fill-on, var(--ink));
+  --fqa-soft: color-mix(in srgb, var(--fill-on, #17181a) 72%, var(--fill-slab, #ffffff));
+  --fqa-mute: color-mix(in srgb, var(--fill-on, #17181a) 52%, var(--fill-slab, #ffffff));
+  --fqa-line: color-mix(in srgb, var(--fill-on, #17181a) 12%, transparent);
+}
+
+.fqa-list { width: 100%; }
+
+.fqa-item + .fqa-item { border-top: 1px solid var(--fqa-line); }
+
+.fqa-q {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  height: auto;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fqa-q > span { min-width: 0; }
+
+.fqa-q:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--signal, #0f6e56); border-radius: 6px; }
+
+.fqa-mark {
+  flex: none;
+  margin-top: 4px;
+  color: var(--fqa-mute);
+  transition: rotate 220ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;
+}
+
+.fqa-q:hover .fqa-mark { color: var(--fill-on, var(--ink)); }
+
+.fqa-list[data-icon="Plus"] .fqa-item[data-open] .fqa-mark { rotate: 135deg; }
+
+.fqa-list[data-icon="Chevron"] .fqa-item[data-open] .fqa-mark { rotate: 180deg; }
+
+.fqa-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fqa-item[data-open] .fqa-a { grid-template-rows: 1fr; }
+
+.fqa-a > div { min-height: 0; overflow: hidden; }
+
+.fqa-a p {
+  margin: 0;
+  padding: 0 28px 16px 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--fqa-soft);
+  letter-spacing: -0.01em;
+}
+
+.fqa-a p > span {
+  display: inline-block;
+  white-space: pre-wrap;
+  opacity: 0;
+  translate: 0 6px;
+  filter: blur(4px);
+  transition: opacity 160ms ease, translate 160ms ease, filter 160ms ease;
+}
+
+.fqa-item[data-open] .fqa-a p > span {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), translate 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(60ms + var(--k) * 10ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fqa-a, .fqa-mark, .fqa-a p > span { transition: none; filter: none; translate: none; }
+}

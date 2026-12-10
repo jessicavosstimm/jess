@@ -1,0 +1,61 @@
+/* Porte, a partir do bloco Filter chips do Bencho. */
+.fch {
+  --fch-ink: var(--fill-on, var(--ink, #17181a));
+  --fch-slab: var(--fill-slab, var(--card, #fff));
+  --fch-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fch-pop: cubic-bezier(0.24, 1.34, 0.38, 1);
+  font-family: var(--font-ui);
+  color: var(--fch-ink);
+  user-select: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+}
+
+.fch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fch-slab);
+  box-shadow: 0 0 0 1px var(--pane-edge);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fch-ink);
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, scale 160ms var(--fch-out);
+}
+
+.fch-chip:active { scale: 0.96; }
+
+.fch-chip:focus-visible { outline: 2px solid var(--signal, #0f6e56); outline-offset: 2px; }
+
+.fch-chip[data-on] { background: var(--fch-ink); color: var(--fch-slab); }
+
+.fch-mark { display: block; overflow: visible; }
+
+.fch-mark path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 7px 7px;
+  transition: transform 420ms var(--fch-pop);
+}
+
+.fch-chip[data-on] .fch-a { transform: translate(1.5px, 0.2px) rotate(42deg) scaleY(0.9); }
+
+.fch-chip[data-on] .fch-b { transform: translate(-2.6px, 1.85px) rotate(44deg) scaleX(0.43); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fch-chip, .fch-mark path { transition: none; }
+}
