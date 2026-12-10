@@ -1,0 +1,25 @@
+/* Título, a partir do bloco Magnetic letters do Bencho. */
+
+h1 .mgl {
+  display: inline;
+  position: relative;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  color: inherit;
+  touch-action: pan-y;
+}
+
+.mgl-word {
+  display: inline;
+  white-space: nowrap;
+}
+
+.mgl-ch {
+  display: inline-block;
+  transform-origin: 50% 60%;
+  color: var(--ink);
+}
+
+.mgl-sp { white-space: pre; }

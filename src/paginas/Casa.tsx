@@ -10,7 +10,10 @@ import {
   type Tutor,
 } from "../api";
 import { LabelInput } from "../componentes/blocos/LabelInput";
+import { MagneticLetters } from "../componentes/blocos/MagneticLetters";
 import { PorteChips } from "../componentes/blocos/PorteChips";
+import { Sweep } from "../componentes/blocos/Sweep";
+import { TextReveal } from "../componentes/blocos/TextReveal";
 import { ROTULO_PORTE, type Porte } from "../portes";
 import { formatarTelefone } from "../../shared/telefone";
 
@@ -43,10 +46,8 @@ export function Casa() {
     <div className="pagina">
       <header className="topo">
         <p className="olho">Quem cuida da casa</p>
-        <h1>Cadastro</h1>
-        <p className="lead">
-          Cadastre o tutor e o cão, com o porte. O tutor não entra aqui sozinho e não há senha.
-        </p>
+        <h1><MagneticLetters text="Cadastro" /></h1>
+        <TextReveal text="Cadastre o tutor e o cão, com o porte. O tutor não entra aqui sozinho e não há senha." />
       </header>
 
       <main>
@@ -164,9 +165,9 @@ function NovoTutor({ onMudou, silencio }: { onMudou: (tutores: Tutor[]) => void;
         </div>
         {erro && <p className="erro" role="alert">{erro}</p>}
         {aviso && <p className="nota" role="status">{aviso}</p>}
-        <button className="botao" type="submit" disabled={enviando}>
+        <Sweep disabled={enviando}>
           {enviando ? "Salvando…" : "Cadastrar tutor e cão"}
-        </button>
+        </Sweep>
       </form>
     </section>
   );

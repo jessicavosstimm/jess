@@ -1,0 +1,72 @@
+/* Botão principal, a partir do bloco Sweep do Bencho.
+   As cores da volta são as da casa: papel, verde e tinta. */
+
+@property --swb-turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.swb {
+  --a: var(--swb-glow, 0.4);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--swb-r, 999px);
+  background: var(--ink);
+  color: #fffdf8;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: swb-turn var(--swb-lap, 5.5s) linear infinite;
+  transition: scale 220ms cubic-bezier(0.24, 1.34, 0.38, 1);
+}
+
+.swb:hover { scale: 0.98; background: var(--ink); color: #fffdf8; }
+
+.swb:active { scale: 0.96; }
+
+.swb:disabled,
+.swb:disabled:hover,
+.swb:disabled:active {
+  opacity: 0.45;
+  cursor: not-allowed;
+  animation: none;
+  scale: 1;
+}
+
+.swb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--swb-turn),
+    transparent 0deg,
+    transparent 206deg,
+    rgba(255, 253, 248, 0.18) 222deg,
+    rgba(255, 253, 248, 0.92) 236deg,
+    rgba(255, 253, 248, 0.18) 250deg,
+    transparent 266deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swb { animation: none; }
+  .swb:hover, .swb:active { scale: 1; }
+}
+
+@keyframes swb-turn { to { --swb-turn: 360deg; } }
