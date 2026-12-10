@@ -1,0 +1,120 @@
+:root {
+  --ink: #241f1a;
+  --ink-3: #5c564c;
+  --card: #fffdf8;
+  --fill-on: #241f1a;
+  --fill-slab: #fffdf8;
+  --fill-on-rgb: 36, 31, 26;
+  --ink-rgb: 36, 31, 26;
+  --font-ui: "Source Sans 3", "Segoe UI", sans-serif;
+  --pane-edge: rgba(36, 31, 26, 0.14);
+  --signal: #0f6e56;
+  color: var(--ink);
+  background: #f3efe6;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; }
+
+button, input { font: inherit; }
+
+h1, h2 {
+  font-family: "Literata", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 8px 0 0;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+}
+
+p { margin: 0; }
+
+a { color: inherit; }
+
+.pagina {
+  width: min(680px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 72px;
+}
+
+.topo { margin-bottom: 40px; }
+
+.olho {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.lead {
+  margin-top: 16px;
+  max-width: 38rem;
+  font-size: 1.15rem;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.chamada {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fffdf8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.botao:hover { background: #3a332c; }
+
+.botao[aria-disabled="true"] { opacity: 0.72; }
+
+.nota { color: var(--ink-3); }
+
+.recado {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--pane-edge);
+}
+
+section .nota,
+section > p + .fch,
+.fch + .nota { margin-top: 14px; }
+
+.fch { margin-top: 16px; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
