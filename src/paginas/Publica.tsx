@@ -1,6 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { FaqAccordion } from "../componentes/blocos/FaqAccordion";
+import { MagneticLetters } from "../componentes/blocos/MagneticLetters";
 import { PorteChips } from "../componentes/blocos/PorteChips";
+import { Sweep } from "../componentes/blocos/Sweep";
+import { TextReveal } from "../componentes/blocos/TextReveal";
 import { WHATSAPP, linkWhatsapp } from "../contato";
 import { mensagemWhatsapp, textoDoPorte, type Porte } from "../portes";
 
@@ -28,15 +32,16 @@ export function Publica() {
   const mensagem = mensagemWhatsapp(porte);
   const link = linkWhatsapp(WHATSAPP, mensagem);
 
+  useEffect(() => {
+    document.title = "Hospedagem de cães";
+  }, []);
+
   return (
     <div className="pagina">
       <header className="topo">
         <p className="olho">Hotel de cães</p>
-        <h1>Hospedagem de cães</h1>
-        <p className="lead">
-          A casa fica com o cão por alguns dias. A conversa é no WhatsApp.
-          Esta página explica como funciona. Ela não reserva vaga e não pede cadastro.
-        </p>
+        <h1><MagneticLetters text="Hospedagem de cães" /></h1>
+        <TextReveal text="A casa fica com o cão por alguns dias. A conversa é no WhatsApp. Esta página explica como funciona. Ela não reserva vaga e não pede cadastro." />
         {link && <BotaoWhatsapp link={link} />}
       </header>
 
@@ -68,6 +73,11 @@ export function Publica() {
           )}
         </section>
       </main>
+
+      <footer className="rodape">
+        <Link to="/casa">Área da casa</Link>
+        <span> para quem cuida da hospedagem. Não é cadastro de tutor.</span>
+      </footer>
     </div>
   );
 }
@@ -75,7 +85,7 @@ export function Publica() {
 function BotaoWhatsapp({ link }: { link: string }) {
   return (
     <p className="chamada">
-      <a className="botao" href={link} target="_blank" rel="noreferrer">Chamar no WhatsApp</a>
+      <Sweep href={link}>Chamar no WhatsApp</Sweep>
     </p>
   );
 }
