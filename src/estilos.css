@@ -151,6 +151,20 @@ button:focus-visible {
   gap: 14px;
 }
 
+/* No cadastro, o campo e o chip de porte usam o mesmo canto.
+   O botão fica mais abaixo para não colar no último campo. */
+.casa {
+  --canto: 16px;
+}
+
+.casa .fch-chip {
+  border-radius: var(--canto);
+}
+
+.casa form.pilha > .swb {
+  margin-top: 22px;
+}
+
 .lista {
   display: flex;
   flex-direction: column;
