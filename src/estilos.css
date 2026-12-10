@@ -10,6 +10,8 @@
   --font-ui: "Source Sans 3", "Segoe UI", sans-serif;
   --pane-edge: rgba(36, 31, 26, 0.14);
   --signal: #0f6e56;
+  --canto: 16px;
+  --espaco: 16px;
   color: var(--ink);
   background: #f3efe6;
   font-family: var(--font-ui);
@@ -36,7 +38,7 @@ h1 {
 }
 
 h2 {
-  margin: 0 0 12px;
+  margin: 0 0 var(--espaco);
   font-size: 1.6rem;
 }
 
@@ -62,7 +64,7 @@ a { color: inherit; }
 }
 
 .lead {
-  margin-top: 16px;
+  margin-top: var(--espaco);
   max-width: 38rem;
   font-size: 1.15rem;
 }
@@ -77,8 +79,8 @@ main {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  margin-top: 20px;
+  gap: var(--espaco);
+  margin-top: var(--espaco);
 }
 
 .botao {
@@ -88,10 +90,13 @@ main {
   min-height: 52px;
   padding: 0 22px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--canto);
   background: var(--ink);
   color: #fffdf8;
+  font-family: var(--font-ui);
+  font-size: 16px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
 }
@@ -117,18 +122,17 @@ a.botao:hover { background: #3a332c; }
 .nota { color: var(--ink-3); }
 
 .recado {
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: 16px;
+  margin-top: var(--espaco);
+  padding: var(--espaco);
+  border-radius: var(--canto);
   background: var(--card);
   box-shadow: 0 0 0 1px var(--pane-edge);
 }
 
 section .nota,
 section > p + .fch,
-.fch + .nota { margin-top: 14px; }
-
-.fch { margin-top: 16px; }
+.fch + .nota,
+.fch { margin-top: var(--espaco); }
 
 a:focus-visible,
 button:focus-visible {
@@ -148,36 +152,24 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: var(--espaco);
 }
 
-/* No cadastro, campo, chip de porte e o botão Cadastrar usam o mesmo canto.
-   O botão fica mais abaixo para não colar no último campo. */
-.casa {
-  --canto: 16px;
-}
-
-.casa .fch-chip {
-  border-radius: var(--canto);
-}
-
-.casa form.pilha > .swb {
-  margin-top: 22px;
-  border-radius: var(--canto);
-}
+.pilha .nota,
+.pilha .erro { margin-top: 0; }
 
 .lista {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--espaco);
 }
 
 .cartao {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px;
-  border-radius: 16px;
+  gap: var(--espaco);
+  padding: var(--espaco);
+  border-radius: var(--canto);
   background: var(--card);
   box-shadow: 0 0 0 1px var(--pane-edge);
 }
@@ -201,13 +193,13 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--espaco);
 }
 
 .acoes {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--espaco);
 }
 
 .erro { color: #8a2e24; }

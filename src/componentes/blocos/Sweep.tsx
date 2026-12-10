@@ -10,7 +10,7 @@ import "./Sweep.css";
 const estilo = {
   "--swb-lap": "5.5s",
   "--swb-glow": 0.55,
-  "--swb-r": "999px",
+  "--swb-r": "16px",
 } as CSSProperties;
 
 export function Sweep({

@@ -43,7 +43,7 @@ export function Casa() {
   }, []);
 
   return (
-    <div className="pagina casa">
+    <div className="pagina">
       <header className="topo">
         <p className="olho">Quem cuida da casa</p>
         <h1><MagneticLetters text="Cadastro" /></h1>

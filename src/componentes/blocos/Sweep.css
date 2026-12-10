@@ -18,10 +18,11 @@
   min-height: 52px;
   padding: 0 22px;
   border: 0;
-  border-radius: var(--swb-r, 999px);
+  border-radius: var(--canto, 16px);
   background: var(--ink);
   color: #fffdf8;
-  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
